@@ -1,0 +1,12 @@
+flowchart TB
+  subgraph build["build and push, from my PC"]
+    direction LR
+    pc["app.py and Dockerfile"] -- "docker build" --> img["image<br/>abac-azure-demo:v1"]
+    img -- "docker push<br/>AcrPush, Entra token" --> acr["Container Registry<br/>admin user off"]
+  end
+  subgraph run["run, in Azure"]
+    direction LR
+    job["Container Apps job<br/>managed identity"] -- "reads blobs" --> st[("storage account<br/>engineering, finance, marketing")]
+    job -- "console output" --> law["Log Analytics<br/>KQL"]
+  end
+  build -- "image pulled by the managed identity, AcrPull" --> run

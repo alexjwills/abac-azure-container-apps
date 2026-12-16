@@ -1,0 +1,10 @@
+flowchart TB
+  subgraph pr["on every pull request"]
+    direction LR
+    br["branch"] --> p["pull request"] --> plan["plan job<br/>fmt, tflint, Checkov,<br/>plan dev and prod"]
+  end
+  subgraph main["after merge to main"]
+    direction LR
+    dev["apply-dev<br/>starts straight away"] --> gate{"my approval"} --> prod["apply-prod"]
+  end
+  pr -- "review and merge" --> main

@@ -32,7 +32,7 @@ The module has to create role assignments. Owner or User Access Administrator wo
 
 I chose folders calling one module over Terraform workspaces. Each environment has its own state, plan and gate, with no "which workspace am I in?" step to get wrong.
 
-## Bootstrap applied from my laptop
+## Bootstrap applied from my PC
 
 The pipeline can't create the identity it runs as. `bootstrap/` and `bootstrap-aws/` hold that layer with local state and outlive each rebuild.
 

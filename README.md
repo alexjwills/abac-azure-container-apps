@@ -146,3 +146,10 @@ docs/
 - [docs/findings.md](docs/findings.md)
 - [docs/decisions.md](docs/decisions.md)
 - [docs/comparisons.md](docs/comparisons.md)
+
+## Related repos
+
+- [secure-tls-container-app-azure](https://github.com/alexjwills/secure-tls-container-app-azure): the same plan, approve and apply pattern in Azure Pipelines, with a custom domain behind Cloudflare and private PostgreSQL.
+- [secure-networking-azure-aws](https://github.com/alexjwills/secure-networking-azure-aws): hub and spoke networking with private endpoints, on Azure and AWS.
+- [abac-ecs-fargate](https://github.com/alexjwills/abac-ecs-fargate): the original AWS version of this test.
+- [kubernetes-portfolio](https://github.com/alexjwills/kubernetes-portfolio): the same ABAC container on kind, then EKS with IRSA.

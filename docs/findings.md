@@ -58,7 +58,7 @@ Things that didn't behave the way I expected, and how I traced them. The first f
 
 **Checks:** `az identity show` matched it to the plan identity.
 
-**Cause:** the assignment took its principal from `data.azurerm_client_config.current.object_id`, which is whoever runs Terraform: me on my laptop, the pipeline identity in GitHub. The plan was valid and nothing would have errored. After the pipeline applied, I'd have lost access, and the pipeline would have held Blob Data Owner on the data account, which bypasses the ABAC condition.
+**Cause:** the assignment took its principal from `data.azurerm_client_config.current.object_id`, which is whoever runs Terraform: me on my PC, the pipeline identity in GitHub. The plan was valid and nothing would have errored. After the pipeline applied, I'd have lost access, and the pipeline would have held Blob Data Owner on the data account, which bypasses the ABAC condition.
 
 **Fix:** an `admin_object_id` variable. The next plan showed the value masked and `principal_type = "User"`.
 
